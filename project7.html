@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 7: Student Habits vs Academic Performance - Jillian Pientka</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header: link back to the About Me page -->
+    <header>
+        <p class="back-link"><a href="index.html" title="Back to Jillian Pientka's About Me page">&larr; Back to About Me</a></p>
+        <h1>Project 7: Student Habits vs. Academic Performance</h1>
+        <hr>
+        <p>Jillian Pientka &middot; CS110</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>About This Project</h2>
+            <p>
+                I analyzed a Kaggle dataset of 1,000 students to see how study habits relate to
+                exam scores. I cleaned the data by dropping rows with missing parental education
+                values, then used vectorized pandas operations (no loops) to answer questions
+                about study time and performance.
+            </p>
+            <h3>What I Found</h3>
+            <ul>
+                <li>Students study 3.54 hours per day on average.</li>
+                <li>Only 4.4% of students study more than 6 hours a day, and 13.5% study less than 2.</li>
+                <li>Students who study more than 5 hours a day averaged 91.1 on the exam, 25.5 points higher than everyone else (65.7).</li>
+            </ul>
+        </section>
+
+        <section class="notebook">
+            <h2>The Notebook</h2>
+            <p>This is my full Colab notebook with code and results, converted to a web page.</p>
+            <div class="nb-text"><h4>Overview</h4></div>
+<div class="nb-text"><p>This project analyzes the relationship between student lifestyle habits and academic performance using a comprehensive dataset from Kaggle. The dataset contains information about 1,000 students and includes 16 variables covering various aspects of student life, including study habits, social media usage, sleep patterns, diet quality, exercise frequency, and academic outcomes.</p>
+<p>The analysis focuses on understanding how different study patterns correlate with exam performance.The project demonstrates fundamental data analysis skills including data cleaning, statistical calculations, and comparative analysis using Python and pandas.</p></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Install dependencies as needed:</span>
+<span style="color: #60A0B0; font-style: italic"># pip install kagglehub[pandas-datasets]</span>
+<span style="color: #007020; font-weight: bold">import</span><span style="color: #BBB"> </span><span style="color: #0E84B5; font-weight: bold">kagglehub</span>
+<span style="color: #007020; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #0E84B5; font-weight: bold">kagglehub</span><span style="color: #BBB"> </span><span style="color: #007020; font-weight: bold">import</span> KaggleDatasetAdapter
+
+<span style="color: #60A0B0; font-style: italic"># Set the path to the file you'd like to load</span>
+<span style="color: #60A0B0; font-style: italic"># Update file_path to point to the specific file within the dataset</span>
+file_path <span style="color: #666">=</span> <span style="color: #4070A0">"student_habits_performance.csv"</span>
+
+<span style="color: #60A0B0; font-style: italic"># Load the latest version</span>
+df <span style="color: #666">=</span> kagglehub<span style="color: #666">.</span>load_dataset(
+  KaggleDatasetAdapter<span style="color: #666">.</span>PANDAS,
+  <span style="color: #4070A0">"jayaantanaath/student-habits-vs-academic-performance"</span>,
+  file_path,
+  <span style="color: #60A0B0; font-style: italic"># Provide any additional arguments like</span>
+  <span style="color: #60A0B0; font-style: italic"># sql_query or pandas_kwargs. See the</span>
+  <span style="color: #60A0B0; font-style: italic"># documenation for more information:</span>
+  <span style="color: #60A0B0; font-style: italic"># https://github.com/Kaggle/kagglehub/blob/main/README.md#kaggledatasetadapterpandas</span>
+)
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">"First 5 records:"</span>, df<span style="color: #666">.</span>head())
+</pre></div>
+</div><pre class="output">/tmp/ipykernel_1057/3453289196.py:11: DeprecationWarning: Use dataset_load() instead of load_dataset(). load_dataset() will be removed in a future version.
+  df = kagglehub.load_dataset(
+</pre><pre class="output">Using Colab cache for faster access to the &#x27;student-habits-vs-academic-performance&#x27; dataset.
+First 5 records:   student_id  age  gender  study_hours_per_day  social_media_hours  \
+0      S1000   23  Female                  0.0                 1.2   
+1      S1001   20  Female                  6.9                 2.8   
+2      S1002   21    Male                  1.4                 3.1   
+3      S1003   23  Female                  1.0                 3.9   
+4      S1004   19  Female                  5.0                 4.4   
+
+   netflix_hours part_time_job  attendance_percentage  sleep_hours  \
+0            1.1            No                   85.0          8.0   
+1            2.3            No                   97.3          4.6   
+2            1.3            No                   94.8          8.0   
+3            1.0            No                   71.0          9.2   
+4            0.5            No                   90.9          4.9   
+
+  diet_quality  exercise_frequency parental_education_level internet_quality  \
+0         Fair                   6                   Master          Average   
+1         Good                   6              High School          Average   
+2         Poor                   1              High School             Poor   
+3         Poor                   4                   Master             Good   
+4         Fair                   3                   Master             Good   
+
+   mental_health_rating extracurricular_participation  exam_score  
+0                     8                           Yes        56.2  
+1                     8                            No       100.0  
+2                     1                            No        34.3  
+3                     1                           Yes        26.8  
+4                     1                            No        66.4  
+</pre></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>one_col <span style="color: #666">=</span> df[<span style="color: #4070A0">'age'</span>]
+</pre></div>
+</div></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #007020">type</span>(one_col)
+</pre></div>
+</div><pre class="output">pandas.core.series.Series</pre></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>df<span style="color: #666">.</span>info()
+</pre></div>
+</div><pre class="output">&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 16 columns):
+ #   Column                         Non-Null Count  Dtype  
+---  ------                         --------------  -----  
+ 0   student_id                     1000 non-null   object 
+ 1   age                            1000 non-null   int64  
+ 2   gender                         1000 non-null   object 
+ 3   study_hours_per_day            1000 non-null   float64
+ 4   social_media_hours             1000 non-null   float64
+ 5   netflix_hours                  1000 non-null   float64
+ 6   part_time_job                  1000 non-null   object 
+ 7   attendance_percentage          1000 non-null   float64
+ 8   sleep_hours                    1000 non-null   float64
+ 9   diet_quality                   1000 non-null   object 
+ 10  exercise_frequency             1000 non-null   int64  
+ 11  parental_education_level       909 non-null    object 
+ 12  internet_quality               1000 non-null   object 
+ 13  mental_health_rating           1000 non-null   int64  
+ 14  extracurricular_participation  1000 non-null   object 
+ 15  exam_score                     1000 non-null   float64
+dtypes: float64(6), int64(3), object(7)
+memory usage: 125.1+ KB
+</pre></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>df<span style="color: #666">.</span>shape
+</pre></div>
+</div><pre class="output">(1000, 16)</pre></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>df<span style="color: #666">.</span>columns
+</pre></div>
+</div><pre class="output">Index([&#x27;student_id&#x27;, &#x27;age&#x27;, &#x27;gender&#x27;, &#x27;study_hours_per_day&#x27;,
+       &#x27;social_media_hours&#x27;, &#x27;netflix_hours&#x27;, &#x27;part_time_job&#x27;,
+       &#x27;attendance_percentage&#x27;, &#x27;sleep_hours&#x27;, &#x27;diet_quality&#x27;,
+       &#x27;exercise_frequency&#x27;, &#x27;parental_education_level&#x27;, &#x27;internet_quality&#x27;,
+       &#x27;mental_health_rating&#x27;, &#x27;extracurricular_participation&#x27;, &#x27;exam_score&#x27;],
+      dtype=&#x27;object&#x27;)</pre></div>
+<div class="nb-text"><h3>clean the data</h3></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>df<span style="color: #666">.</span>isnull()<span style="color: #666">.</span>sum()
+</pre></div>
+</div><div class="output table-wrap"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>student_id</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>gender</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>study_hours_per_day</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>social_media_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>netflix_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>part_time_job</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>attendance_percentage</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>sleep_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>diet_quality</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>exercise_frequency</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>parental_education_level</th>
+      <td>91</td>
+    </tr>
+    <tr>
+      <th>internet_quality</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>mental_health_rating</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>extracurricular_participation</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>exam_score</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<div class="nb-text"><p>This checks how many missing (NaN) values are in each column of the DataFrame. Based on the output:</p>
+<p>All columns have 0 missing values except for parental_education_level, which has 91 missing values.</p></div>
+<div class="nb-text"><p>The dataset is mostly clean, but you do need to clean or handle the missing data in the parental_education_level column.</p></div>
+<div class="nb-text"><h4>Fill with a default or common value</h4></div>
+<div class="nb-text"><h4>drop rows with missing values</h4></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span>df<span style="color: #666">.</span>dropna(subset<span style="color: #666">=</span>[<span style="color: #4070A0">'parental_education_level'</span>], inplace<span style="color: #666">=</span><span style="color: #007020; font-weight: bold">True</span>)
+</pre></div>
+</div></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># checking the data again</span>
+df<span style="color: #666">.</span>isnull()<span style="color: #666">.</span>sum()
+</pre></div>
+</div><div class="output table-wrap"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>student_id</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>gender</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>study_hours_per_day</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>social_media_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>netflix_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>part_time_job</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>attendance_percentage</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>sleep_hours</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>diet_quality</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>exercise_frequency</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>parental_education_level</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>internet_quality</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>mental_health_rating</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>extracurricular_participation</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>exam_score</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<div class="nb-text"><h3>Questions to Answer</h3>
+<p>Please find the answer for the following questoins.</p></div>
+<div class="nb-text"><ol>
+<li>Find the average study hours per day for all students. Please create a code cell below this to answer the question.(0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># mean() works on the whole column at once, no loop needed</span>
+avg_study <span style="color: #666">=</span> df[<span style="color: #4070A0">'study_hours_per_day'</span>]<span style="color: #666">.</span>mean()
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"Average study hours per day: </span><span style="color: #70A0D0; font-style: italic">{</span>avg_study<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.2f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0"> hours"</span>)
+</pre></div>
+</div><pre class="output">Average study hours per day: 3.54 hours
+</pre></div>
+<div class="nb-text"><ol>
+<li>Identify the student who studies MOST hours per day. Please create a code cell below to answer the question.(0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Sort by study_hours_per_day, biggest first, and keep only the top row</span>
+top_student <span style="color: #666">=</span> df<span style="color: #666">.</span>sort_values(<span style="color: #4070A0">'study_hours_per_day'</span>, ascending<span style="color: #666">=</span><span style="color: #007020; font-weight: bold">False</span>)<span style="color: #666">.</span>head(<span style="color: #40A070">1</span>)
+
+top_student[[<span style="color: #4070A0">'student_id'</span>, <span style="color: #4070A0">'study_hours_per_day'</span>, <span style="color: #4070A0">'exam_score'</span>]]
+</pre></div>
+</div><div class="output table-wrap"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>student_id</th>
+      <th>study_hours_per_day</th>
+      <th>exam_score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>455</th>
+      <td>S1455</td>
+      <td>8.3</td>
+      <td>100.0</td>
+    </tr>
+  </tbody>
+</table></div></div>
+<div class="nb-text"><ol>
+<li>Count how many students study more than 6 hours per day. Please create a code cell below this to answer the question.(0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Make a mask: True for each student who studies more than 6 hours, False for everyone else</span>
+studies_over_6 <span style="color: #666">=</span> df[<span style="color: #4070A0">'study_hours_per_day'</span>] <span style="color: #666">&gt;</span> <span style="color: #40A070">6</span>
+
+<span style="color: #60A0B0; font-style: italic"># True counts as 1 and False as 0, so sum() is the number of students who are True</span>
+over_6_count <span style="color: #666">=</span> studies_over_6<span style="color: #666">.</span>sum()
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"</span><span style="color: #70A0D0; font-style: italic">{</span>over_6_count<span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0"> students study more than 6 hours per day"</span>)
+</pre></div>
+</div><pre class="output">40 students study more than 6 hours per day
+</pre></div>
+<div class="nb-text"><ol>
+<li>What is the percentage of students who study more than 6 hours per day. Please create a code cell below this to answer the question.(0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Divide the count from Question 3 by the total number of students</span>
+over_6_pct <span style="color: #666">=</span> over_6_count <span style="color: #666">/</span> <span style="color: #007020">len</span>(df) <span style="color: #666">*</span> <span style="color: #40A070">100</span>
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"That is </span><span style="color: #70A0D0; font-style: italic">{</span>over_6_pct<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.1f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0">% of all the students"</span>)
+</pre></div>
+</div><pre class="output">That is 4.4% of all the students
+</pre></div>
+<div class="nb-text"><ol>
+<li>Calculate what percentage of students study less than 2 hours per day. Please create a code cell below this to answer the question.(0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Mask: True for each student who studies less than 2 hours</span>
+studies_under_2 <span style="color: #666">=</span> df[<span style="color: #4070A0">'study_hours_per_day'</span>] <span style="color: #666">&lt;</span> <span style="color: #40A070">2</span>
+
+<span style="color: #60A0B0; font-style: italic"># The mean() of a mask is the fraction of rows that are True. Times 100 makes it a percentage</span>
+under_2_pct <span style="color: #666">=</span> studies_under_2<span style="color: #666">.</span>mean() <span style="color: #666">*</span> <span style="color: #40A070">100</span>
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"</span><span style="color: #70A0D0; font-style: italic">{</span>under_2_pct<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.1f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0">% of the students study less than 2 hours per day"</span>)
+</pre></div>
+</div><pre class="output">13.5% of the students study less than 2 hours per day
+</pre></div>
+<div class="nb-text"><ol>
+<li>Do students who study more than 5 hours per day have higher exam scores on average? Please create a code cell below to answer this question. (0.5 point)</li>
+</ol></div>
+<div class="nb-code"><div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic"># Put a mask inside [ ] to keep only some of the rows</span>
+over_5_df <span style="color: #666">=</span> df[df[<span style="color: #4070A0">'study_hours_per_day'</span>] <span style="color: #666">&gt;</span> <span style="color: #40A070">5</span>]
+rest_df <span style="color: #666">=</span> df[df[<span style="color: #4070A0">'study_hours_per_day'</span>] <span style="color: #666">&lt;=</span> <span style="color: #40A070">5</span>]
+
+<span style="color: #60A0B0; font-style: italic"># Average exam score of each group</span>
+over_5_score <span style="color: #666">=</span> over_5_df[<span style="color: #4070A0">'exam_score'</span>]<span style="color: #666">.</span>mean()
+rest_score <span style="color: #666">=</span> rest_df[<span style="color: #4070A0">'exam_score'</span>]<span style="color: #666">.</span>mean()
+
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"More than 5 hours: </span><span style="color: #70A0D0; font-style: italic">{</span><span style="color: #007020">len</span>(over_5_df)<span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0"> students, average exam score </span><span style="color: #70A0D0; font-style: italic">{</span>over_5_score<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.1f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0">"</span>)
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"5 hours or less: </span><span style="color: #70A0D0; font-style: italic">{</span><span style="color: #007020">len</span>(rest_df)<span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0"> students, average exam score </span><span style="color: #70A0D0; font-style: italic">{</span>rest_score<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.1f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0">"</span>)
+<span style="color: #007020">print</span>(<span style="color: #4070A0">f"Difference: </span><span style="color: #70A0D0; font-style: italic">{</span>over_5_score<span style="color: #BBB"> </span><span style="color: #666">-</span><span style="color: #BBB"> </span>rest_score<span style="color: #70A0D0; font-style: italic">:</span><span style="color: #4070A0">.1f</span><span style="color: #70A0D0; font-style: italic">}</span><span style="color: #4070A0"> points"</span>)
+
+<span style="color: #007020; font-weight: bold">if</span> over_5_score <span style="color: #666">&gt;</span> rest_score:
+    <span style="color: #007020">print</span>(<span style="color: #4070A0">"Yes, students who study more than 5 hours per day score higher on average."</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    <span style="color: #007020">print</span>(<span style="color: #4070A0">"No, students who study more than 5 hours per day do not score higher on average."</span>)
+</pre></div>
+</div><pre class="output">More than 5 hours: 139 students, average exam score 91.1
+5 hours or less: 770 students, average exam score 65.7
+Difference: 25.5 points
+Yes, students who study more than 5 hours per day score higher on average.
+</pre></div>
+<div class="nb-text"><ol>
+<li>Use "Explain code" for the code you produced for Question 6 and summarize in your own words to show that you understood the code Gemini produced. Please create a text cell below to answer this question. (0.5 point)</li>
+</ol></div>
+<div class="nb-text"><p><strong>Answer to Question 7:</strong></p>
+<p>The code splits the students into two groups and compares them. <code>df['study_hours_per_day'] &gt; 5</code> compares the whole column to 5 and gives back a mask: True for every student who studies more than 5 hours, False for everyone else. Putting that mask inside <code>df[ ]</code> keeps only the rows where it is True, so <code>over_5_df</code> holds only the students who study more than 5 hours. The second line does the same with <code>&lt;= 5</code> to get everyone else in <code>rest_df</code>. Then <code>['exam_score'].mean()</code> takes the average exam score of each group. The <code>print</code> lines show how many students are in each group, their average score, and the difference, and the <code>if</code> at the end says yes or no depending on which average is bigger. The <code>if</code> runs only once, on two numbers, so it is not a loop over the rows.</p></div>
+<div class="nb-text"><ol>
+<li>The codes produced to answer the questions use "vectorization"? Please justify your answer with an example. Please create a text cell below to answer this question. (0.5 point)</li>
+</ol></div>
+<div class="nb-text"><p><strong>Answer to Question 8:</strong></p>
+<p>Yes. None of the code uses a <code>for</code> loop or <code>iterrows()</code> to go over the students one at a time. Every operation works on a whole column at once. For example, in Question 3, <code>df['study_hours_per_day'] &gt; 6</code> compares all 909 values to 6 in one step and gives back a True/False mask, and <code>.sum()</code> then counts all the True values in one step. The loop version of the same thing would go row by row (<code>for _, row in df.iterrows(): if row['study_hours_per_day'] &gt; 6: count += 1</code>), which is much slower, like the loop versions we timed in Lab 7.</p></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <hr>
+        <p>&copy; 2026 Jillian Pientka | Background image: original topographic map design</p>
+    </footer>
+
+</body>
+</html>

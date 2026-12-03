@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1: Nighttime House Scene - Jillian Pientka</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header: link back to the About Me page -->
+    <header>
+        <p class="back-link"><a href="index.html" title="Back to Jillian Pientka's About Me page">&larr; Back to About Me</a></p>
+        <h1>Project 1: Nighttime House Scene</h1>
+        <hr>
+        <p>Jillian Pientka &middot; CS110</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>About This Project</h2>
+            <p>
+                For my first project I used Python's turtle module to draw a nighttime
+                house scene: a house with a roof and door, two pine trees, shrubs, a lawn,
+                stars, and a crescent moon. Every shape is drawn with loops, and the stars
+                use an <code>if</code>/<code>else</code> check to pick their color based on size.
+            </p>
+        </section>
+
+        <section>
+            <h2>The Scene</h2>
+            <figure class="scene-figure">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="-440 -420 880 620" role="img" aria-label="Nighttime house scene drawn with Python turtle" class="scene">
+<title>Nighttime house scene drawn with Python turtle</title>
+<rect x="-440" y="-420" width="880" height="620" fill="lightblue"/>
+<polygon points="0.0,-0.0 100.0,-0.0 100.0,-100.0 0.0,-100.0 -0.0,-0.0" fill="sienna" fill-rule="evenodd" stroke="none"/>
+<polyline points="0.0,-0.0 100.0,-0.0 100.0,-100.0 0.0,-100.0 -0.0,-0.0 0.0,-100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="0.0,-100.0 100.0,-100.0 50.0,-186.6 0.0,-100.0" fill="maroon" fill-rule="evenodd" stroke="none"/>
+<polyline points="0.0,-100.0 100.0,-100.0 50.0,-186.6 0.0,-100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="31.0,-45.0 76.0,-45.0 76.0,0.0 31.0,0.0 31.0,-45.0" fill="yellow" fill-rule="evenodd" stroke="none"/>
+<polyline points="31.0,-45.0 76.0,-45.0 76.0,0.0 31.0,0.0 31.0,-45.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-200.0,-0.0 -100.0,0.0 -150.0,-86.6 -200.0,-0.0" fill="green" fill-rule="evenodd" stroke="none"/>
+<polyline points="-200.0,-0.0 -100.0,0.0 -150.0,-86.6 -200.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-200.0,-50.0 -100.0,-50.0 -150.0,-136.6 -200.0,-50.0" fill="green" fill-rule="evenodd" stroke="none"/>
+<polyline points="-200.0,-50.0 -100.0,-50.0 -150.0,-136.6 -200.0,-50.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-200.0,-100.0 -100.0,-100.0 -150.0,-186.6 -200.0,-100.0" fill="green" fill-rule="evenodd" stroke="none"/>
+<polyline points="-200.0,-100.0 -100.0,-100.0 -150.0,-186.6 -200.0,-100.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-200.0,-0.0 600.0,0.0 600.0,200.0 -650.0,200.0 -650.0,-0.0 -150.0,0.0" fill="lightgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="-200.0,-0.0 600.0,0.0 600.0,200.0 -650.0,200.0 -650.0,-0.0 -150.0,0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-100.0,-150.0 -80.0,-150.0 -96.2,-138.2 -90.0,-157.3 -83.8,-138.2 -100.0,-150.0" fill="yellow" fill-rule="evenodd" stroke="none"/>
+<polyline points="-100.0,-150.0 -80.0,-150.0 -96.2,-138.2 -90.0,-157.3 -83.8,-138.2 -100.0,-150.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-100.0,-350.0 -70.0,-350.0 -94.3,-332.4 -85.0,-360.9 -75.7,-332.4 -100.0,-350.0" fill="orange" fill-rule="evenodd" stroke="none"/>
+<polyline points="-100.0,-350.0 -70.0,-350.0 -94.3,-332.4 -85.0,-360.9 -75.7,-332.4 -100.0,-350.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="100.0,-300.0 120.0,-300.0 103.8,-288.2 110.0,-307.3 116.2,-288.2 100.0,-300.0" fill="yellow" fill-rule="evenodd" stroke="none"/>
+<polyline points="100.0,-300.0 120.0,-300.0 103.8,-288.2 110.0,-307.3 116.2,-288.2 100.0,-300.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,-90.0 225.0,-90.0 204.8,-75.3 212.5,-99.1 220.2,-75.3 200.0,-90.0" fill="orange" fill-rule="evenodd" stroke="none"/>
+<polyline points="200.0,-90.0 225.0,-90.0 204.8,-75.3 212.5,-99.1 220.2,-75.3 200.0,-90.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="300.0,-250.0 335.0,-250.0 306.7,-229.4 317.5,-262.7 328.3,-229.4 300.0,-250.0" fill="orange" fill-rule="evenodd" stroke="none"/>
+<polyline points="300.0,-250.0 335.0,-250.0 306.7,-229.4 317.5,-262.7 328.3,-229.4 300.0,-250.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,-200.0 -280.0,-200.0 -296.2,-188.2 -290.0,-207.3 -283.8,-188.2 -300.0,-200.0" fill="yellow" fill-rule="evenodd" stroke="none"/>
+<polyline points="-300.0,-200.0 -280.0,-200.0 -296.2,-188.2 -290.0,-207.3 -283.8,-188.2 -300.0,-200.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="150.0,-150.0 165.5,-152.4 179.4,-159.5 190.5,-170.6 197.6,-184.5 200.0,-200.0 197.6,-215.5 190.5,-229.4 179.4,-240.5 165.5,-247.6 150.0,-250.0 134.5,-247.6 120.6,-240.5 109.5,-229.4 102.4,-215.5 100.0,-200.0 102.4,-184.5 109.5,-170.6 120.6,-159.5 134.5,-152.4 150.0,-150.0" fill="yellow" fill-rule="evenodd" stroke="none"/>
+<polyline points="150.0,-150.0 165.5,-152.4 179.4,-159.5 190.5,-170.6 197.6,-184.5 200.0,-200.0 197.6,-215.5 190.5,-229.4 179.4,-240.5 165.5,-247.6 150.0,-250.0 134.5,-247.6 120.6,-240.5 109.5,-229.4 102.4,-215.5 100.0,-200.0 102.4,-184.5 109.5,-170.6 120.6,-159.5 134.5,-152.4 150.0,-150.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="170.0,-165.0 185.5,-167.4 199.4,-174.5 210.5,-185.6 217.6,-199.5 220.0,-215.0 217.6,-230.5 210.5,-244.4 199.4,-255.5 185.5,-262.6 170.0,-265.0 154.5,-262.6 140.6,-255.5 129.5,-244.4 122.4,-230.5 120.0,-215.0 122.4,-199.5 129.5,-185.6 140.6,-174.5 154.5,-167.4 170.0,-165.0" fill="lightblue" fill-rule="evenodd" stroke="none"/>
+<polyline points="170.0,-165.0 185.5,-167.4 199.4,-174.5 210.5,-185.6 217.6,-199.5 220.0,-215.0 217.6,-230.5 210.5,-244.4 199.4,-255.5 185.5,-262.6 170.0,-265.0 154.5,-262.6 140.6,-255.5 129.5,-244.4 122.4,-230.5 120.0,-215.0 122.4,-199.5 129.5,-185.6 140.6,-174.5 154.5,-167.4 170.0,-165.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,-0.0 -240.0,-0.0 -270.0,-52.0 -300.0,-0.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="-300.0,-0.0 -240.0,-0.0 -270.0,-52.0 -300.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,-30.0 -240.0,-30.0 -270.0,-82.0 -300.0,-30.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="-300.0,-30.0 -240.0,-30.0 -270.0,-82.0 -300.0,-30.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-300.0,-60.0 -240.0,-60.0 -270.0,-112.0 -300.0,-60.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="-300.0,-60.0 -240.0,-60.0 -270.0,-112.0 -300.0,-60.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="300.0,-0.0 310.8,-2.0 320.2,-7.8 326.9,-16.6 329.9,-27.2 328.9,-38.2 323.9,-48.1 315.8,-55.5 305.5,-59.5 294.5,-59.5 284.2,-55.5 276.1,-48.1 271.1,-38.2 270.1,-27.2 273.1,-16.6 279.8,-7.8 289.2,-2.0 300.0,-0.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="300.0,-0.0 310.8,-2.0 320.2,-7.8 326.9,-16.6 329.9,-27.2 328.9,-38.2 323.9,-48.1 315.8,-55.5 305.5,-59.5 294.5,-59.5 284.2,-55.5 276.1,-48.1 271.1,-38.2 270.1,-27.2 273.1,-16.6 279.8,-7.8 289.2,-2.0 300.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="325.0,-0.0 338.7,-2.4 350.7,-9.4 359.6,-20.0 364.4,-33.1 364.4,-46.9 359.6,-60.0 350.7,-70.6 338.7,-77.6 325.0,-80.0 311.3,-77.6 299.3,-70.6 290.4,-60.0 285.6,-46.9 285.6,-33.1 290.4,-20.0 299.3,-9.4 311.3,-2.4 325.0,-0.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="325.0,-0.0 338.7,-2.4 350.7,-9.4 359.6,-20.0 364.4,-33.1 364.4,-46.9 359.6,-60.0 350.7,-70.6 338.7,-77.6 325.0,-80.0 311.3,-77.6 299.3,-70.6 290.4,-60.0 285.6,-46.9 285.6,-33.1 290.4,-20.0 299.3,-9.4 311.3,-2.4 325.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="355.0,-0.0 365.8,-2.0 375.2,-7.8 381.9,-16.6 384.9,-27.2 383.9,-38.2 378.9,-48.1 370.8,-55.5 360.5,-59.5 349.5,-59.5 339.2,-55.5 331.1,-48.1 326.1,-38.2 325.1,-27.2 328.1,-16.6 334.8,-7.8 344.2,-2.0 355.0,-0.0" fill="darkgreen" fill-rule="evenodd" stroke="none"/>
+<polyline points="355.0,-0.0 365.8,-2.0 375.2,-7.8 381.9,-16.6 384.9,-27.2 383.9,-38.2 378.9,-48.1 370.8,-55.5 360.5,-59.5 349.5,-59.5 339.2,-55.5 331.1,-48.1 326.1,-38.2 325.1,-27.2 328.1,-16.6 334.8,-7.8 344.2,-2.0 355.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-400.0,-0.0 -393.5,-1.5 -388.3,-5.6 -385.4,-11.7 -385.4,-18.3 -388.3,-24.4 -393.5,-28.5 -400.0,-30.0 -406.5,-28.5 -411.7,-24.4 -414.6,-18.3 -414.6,-11.7 -411.7,-5.6 -406.5,-1.5 -400.0,0.0" fill="olive" fill-rule="evenodd" stroke="none"/>
+<polyline points="-400.0,-0.0 -393.5,-1.5 -388.3,-5.6 -385.4,-11.7 -385.4,-18.3 -388.3,-24.4 -393.5,-28.5 -400.0,-30.0 -406.5,-28.5 -411.7,-24.4 -414.6,-18.3 -414.6,-11.7 -411.7,-5.6 -406.5,-1.5 -400.0,0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-375.0,-0.0 -364.2,-2.0 -354.8,-7.8 -348.1,-16.6 -345.1,-27.2 -346.1,-38.2 -351.1,-48.1 -359.2,-55.5 -369.5,-59.5 -380.5,-59.5 -390.8,-55.5 -398.9,-48.1 -403.9,-38.2 -404.9,-27.2 -401.9,-16.6 -395.2,-7.8 -385.8,-2.0 -375.0,-0.0" fill="olive" fill-rule="evenodd" stroke="none"/>
+<polyline points="-375.0,-0.0 -364.2,-2.0 -354.8,-7.8 -348.1,-16.6 -345.1,-27.2 -346.1,-38.2 -351.1,-48.1 -359.2,-55.5 -369.5,-59.5 -380.5,-59.5 -390.8,-55.5 -398.9,-48.1 -403.9,-38.2 -404.9,-27.2 -401.9,-16.6 -395.2,-7.8 -385.8,-2.0 -375.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="-350.0,-0.0 -341.9,-1.7 -335.1,-6.6 -331.0,-13.8 -330.1,-22.1 -332.7,-30.0 -338.2,-36.2 -345.8,-39.6 -354.2,-39.6 -361.8,-36.2 -367.3,-30.0 -369.9,-22.1 -369.0,-13.8 -364.9,-6.6 -358.1,-1.7 -350.0,-0.0" fill="olive" fill-rule="evenodd" stroke="none"/>
+<polyline points="-350.0,-0.0 -341.9,-1.7 -335.1,-6.6 -331.0,-13.8 -330.1,-22.1 -332.7,-30.0 -338.2,-36.2 -345.8,-39.6 -354.2,-39.6 -361.8,-36.2 -367.3,-30.0 -369.9,-22.1 -369.0,-13.8 -364.9,-6.6 -358.1,-1.7 -350.0,-0.0" fill="none" stroke="black" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+                <figcaption>The scene my program draws. (Rendered from the Python code as an image for this web page.)</figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>What I Practiced</h2>
+            <ul>
+                <li><code>for</code> loops to draw squares, triangles, and five-pointed stars</li>
+                <li><code>penup()</code>, <code>goto()</code>, and <code>pendown()</code> to move between shapes</li>
+                <li><code>begin_fill()</code> and <code>end_fill()</code> to color each shape</li>
+                <li>Variables (<code>star_size</code>, <code>shrub_size</code>) and an <code>if</code>/<code>else</code> to choose star colors</li>
+                <li>Layering two circles to make the crescent moon</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Python Code</h2>
+            <details>
+                <summary>Show the full Python code</summary>
+                <div class="code"><div class="highlight"><pre style="line-height: 125%;"><span></span><span style="color: #60A0B0; font-style: italic">#JJ Pientka </span>
+<span style="color: #60A0B0; font-style: italic">#October 7, 2026</span>
+<span style="color: #60A0B0; font-style: italic">#Project 1: Creating a scene with turtle  </span>
+<span style="color: #60A0B0; font-style: italic">#I used the Turtle program to draw a nighttime house scene. </span>
+
+<span style="color: #007020; font-weight: bold">from</span><span style="color: #BBB"> </span><span style="color: #0E84B5; font-weight: bold">turtle</span><span style="color: #BBB"> </span><span style="color: #007020; font-weight: bold">import</span> <span style="color: #666">*</span>
+<span style="color: #60A0B0; font-style: italic">#setting up the background and speed</span>
+bgcolor(<span style="color: #4070A0">"lightblue"</span>)
+background_color <span style="color: #666">=</span> <span style="color: #4070A0">"lightblue"</span>
+
+
+<span style="color: #60A0B0; font-style: italic">#the base of the house</span>
+fillcolor(<span style="color: #4070A0">"sienna"</span>)
+<span style="color: #60A0B0; font-style: italic">#the color of the house</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">4</span>):
+    forward(<span style="color: #40A070">100</span>)
+    left(<span style="color: #40A070">90</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#the roof of the house</span>
+goto(<span style="color: #40A070">0</span>,<span style="color: #40A070">100</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+fillcolor(<span style="color: #4070A0">"maroon"</span>)
+<span style="color: #60A0B0; font-style: italic">#changing the color</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">100</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#the door of the house</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">31</span>,<span style="color: #40A070">45</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"yellow"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">4</span>):
+    forward(<span style="color: #40A070">45</span>)
+    right(<span style="color: #40A070">90</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#drawing the tree</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">200</span>,<span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"green"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">100</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">200</span>,<span style="color: #40A070">50</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">100</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">200</span>,<span style="color: #40A070">100</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">100</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#drawing the lawn</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">200</span>,<span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"lightgreen"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+forward(<span style="color: #40A070">800</span>)
+right(<span style="color: #40A070">90</span>)
+forward(<span style="color: #40A070">200</span>)
+right(<span style="color: #40A070">90</span>)
+forward(<span style="color: #40A070">1250</span>)
+right(<span style="color: #40A070">90</span>)
+forward(<span style="color: #40A070">200</span>)
+right(<span style="color: #40A070">90</span>)
+forward(<span style="color: #40A070">500</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">20</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+<span style="color: #60A0B0; font-style: italic">#setting the color of the star</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">100</span>, <span style="color: #40A070">150</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars (continued)</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">30</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+<span style="color: #60A0B0; font-style: italic">#setting the color of the star</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">100</span>, <span style="color: #40A070">350</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars (continued)</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">20</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+<span style="color: #60A0B0; font-style: italic">#setting the color of the star</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">100</span>, <span style="color: #40A070">300</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+ <span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars (continued)</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">25</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+<span style="color: #60A0B0; font-style: italic">#setting the color of the star</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">200</span>, <span style="color: #40A070">90</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars (continued)</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">35</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+<span style="color: #60A0B0; font-style: italic">#setting the color of the star</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">300</span>, <span style="color: #40A070">250</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+<span style="color: #60A0B0; font-style: italic"># drawing the stars (continued)</span>
+star_size <span style="color: #666">=</span> <span style="color: #40A070">20</span>
+<span style="color: #007020; font-weight: bold">if</span> star_size <span style="color: #666">==</span> <span style="color: #40A070">20</span>:
+    fillcolor(<span style="color: #4070A0">"yellow"</span>)
+<span style="color: #007020; font-weight: bold">else</span>:
+    fillcolor(<span style="color: #4070A0">"orange"</span>)
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">300</span>, <span style="color: #40A070">200</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">5</span>):
+    forward(star_size)
+    right(<span style="color: #40A070">144</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#drawing the moon</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">150</span>, <span style="color: #40A070">150</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"yellow"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">50</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">170</span>, <span style="color: #40A070">165</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"lightblue"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">50</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#drawing a tree (continued)</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">300</span>,<span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"darkgreen"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">60</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">300</span>,<span style="color: #40A070">30</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">60</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">300</span>,<span style="color: #40A070">60</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+<span style="color: #007020; font-weight: bold">for</span> i <span style="color: #007020; font-weight: bold">in</span> <span style="color: #007020">range</span>(<span style="color: #40A070">3</span>):
+    forward(<span style="color: #40A070">60</span>)
+    left(<span style="color: #40A070">120</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+shrub_size <span style="color: #666">=</span> <span style="color: #40A070">30</span>
+<span style="color: #60A0B0; font-style: italic">#variable</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing </span>
+goto(<span style="color: #40A070">300</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+fillcolor(<span style="color: #4070A0">"darkgreen"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(shrub_size)
+<span style="color: #60A0B0; font-style: italic">#using a variable</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">325</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">40</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #40A070">355</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">30</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+<span style="color: #60A0B0; font-style: italic">#drawing a shrub (continued)</span>
+shrub_size2 <span style="color: #666">=</span> <span style="color: #40A070">15</span>
+<span style="color: #60A0B0; font-style: italic">#variable</span>
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">400</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#startdrawing</span>
+fillcolor(<span style="color: #4070A0">"olive"</span>)
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(shrub_size2)
+<span style="color: #60A0B0; font-style: italic">#using a variable</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">375</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">30</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+penup()
+<span style="color: #60A0B0; font-style: italic">#stop drawing</span>
+goto(<span style="color: #666">-</span><span style="color: #40A070">350</span>, <span style="color: #40A070">0</span>)
+<span style="color: #60A0B0; font-style: italic">#setting a new location</span>
+pendown()
+<span style="color: #60A0B0; font-style: italic">#start drawing</span>
+begin_fill()
+<span style="color: #60A0B0; font-style: italic">#start adding color</span>
+circle(<span style="color: #40A070">20</span>)
+<span style="color: #60A0B0; font-style: italic">#the shape itself</span>
+end_fill()
+<span style="color: #60A0B0; font-style: italic">#stop adding color</span>
+
+
+
+done()
+</pre></div>
+</div>
+            </details>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <hr>
+        <p>&copy; 2026 Jillian Pientka | Background image: original topographic map design</p>
+    </footer>
+
+</body>
+</html>
